@@ -20,7 +20,7 @@ mkdir -p "$IOS/build"
 xcodebuild -project Henge.xcodeproj -scheme Henge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
     -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > "$DD.buildlog" 2>&1 || {
     # Never package what an older build left behind.
-    grep -E "error:|BUILD" "$DD.buildlog" | sort -u
+    grep -n -B 25 -A 8 "NSURLHandle.h" "$DD.buildlog" | tail -n 120
     echo "==> the build failed; nothing packaged" >&2
     exit 1
 }
