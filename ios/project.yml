@@ -107,10 +107,11 @@ targets:
       - target: HengeJITHelper
     preBuildScripts:
       - name: Build the engine
-        script: |
+      script: |
           set -e
           cd "$SRCROOT/.."
-          make ios-lib build/henge-agent.gz build/tl-samples.dmg
+          make ios-lib build/henge-agent.gz
+          env -u SDKROOT -u IPHONEOS_DEPLOYMENT_TARGET make build/tl-samples.dmg
           ./tools/build_ios_restore.sh
         basedOnDependencyAnalysis: false
     postBuildScripts:
