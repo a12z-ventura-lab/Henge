@@ -105,10 +105,10 @@ targets:
     dependencies:
       # Built-in StikJIT's debugger process. Embedded into PlugIns/.
       - target: HengeJITHelper
-      preBuildScripts:
+    preBuildScripts:
         - name: Build the engine
           script: |
-            set -e
+          set -e
           cd "$SRCROOT/.."
           make ios-lib build/henge-agent.gz
           env -u SDKROOT -u IPHONEOS_DEPLOYMENT_TARGET make build/tl-samples.dmg
